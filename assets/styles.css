@@ -1,0 +1,392 @@
+/* ===========================================================
+   THE BIG WEDDING — maximum 90s chaos stylesheet
+   Comic Sans, starfields, marquees, WordArt. No apologies.
+   =========================================================== */
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes rainbow-text {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes starfield-scroll {
+  from { background-position: 0 0; }
+  to   { background-position: 300px 300px; }
+}
+@keyframes wobble {
+  0%, 100% { transform: skewY(-6deg) rotate(-1deg); }
+  50%      { transform: skewY(-6deg) rotate(1deg); }
+}
+@keyframes spin-cube {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(720deg); }
+}
+@keyframes flame-flicker {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+  50%      { filter: hue-rotate(15deg) brightness(1.3); }
+}
+@keyframes bounce-in {
+  0%   { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+  60%  { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: "Comic Sans MS", "Comic Sans", "Guttman Yad", "Arial Hebrew", cursive, sans-serif;
+  color: #ffff00;
+  background-color: #000010;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 150px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 220px 200px, #fff, transparent),
+    radial-gradient(2px 2px at 260px 40px, #ff66ff, transparent),
+    radial-gradient(1px 1px at 40px 250px, #66ffff, transparent);
+  background-size: 300px 300px;
+  animation: starfield-scroll 25s linear infinite;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .cube, .blink, .marquee-alt, .wordart, .flame { animation: none !important; }
+}
+
+/* ---------- Splash gate ---------- */
+#splash-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+  padding: 20px;
+}
+#splash-gate h1 {
+  color: #00ff00;
+  font-size: clamp(24px, 6vw, 48px);
+  text-shadow: 3px 3px 0 #ff00ff;
+  animation: blink 1s step-end infinite;
+}
+#splash-gate p {
+  color: #fff;
+  font-size: 18px;
+}
+#splash-gate.hidden { display: none; }
+
+/* ---------- Marquees ---------- */
+marquee {
+  display: block;
+  background: #ff00ff;
+  color: #ffff00;
+  font-weight: bold;
+  font-size: 22px;
+  padding: 6px 0;
+  border-top: 4px dashed #00ffff;
+  border-bottom: 4px dashed #00ffff;
+}
+
+/* ---------- WordArt heading ---------- */
+.wordart {
+  font-size: clamp(32px, 8vw, 64px);
+  font-weight: 900;
+  margin: 24px auto;
+  display: inline-block;
+  padding: 0 10px;
+  background: linear-gradient(90deg, #ff0000, #ff9900, #ffee00, #33ff00, #00ccff, #cc00ff, #ff0000);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px #fff;
+  text-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+  transform: skewY(-6deg);
+  animation: rainbow-text 3s linear infinite, wobble 4s ease-in-out infinite;
+}
+
+.blink { animation: blink 1s step-end infinite; }
+
+/* ---------- Flame divider ---------- */
+.flame {
+  height: 22px;
+  margin: 10px 0;
+  background: repeating-linear-gradient(90deg, #ff4500 0 10px, #ffcc00 10px 20px, #ff0000 20px 30px);
+  clip-path: polygon(0% 100%, 5% 0%, 10% 100%, 15% 0%, 20% 100%, 25% 0%, 30% 100%, 35% 0%, 40% 100%, 45% 0%, 50% 100%, 55% 0%, 60% 100%, 65% 0%, 70% 100%, 75% 0%, 80% 100%, 85% 0%, 90% 100%, 95% 0%, 100% 100%);
+  animation: flame-flicker 0.6s ease-in-out infinite;
+}
+
+/* ---------- Cube ---------- */
+.cube-wrap {
+  margin: 30px auto;
+}
+.cube-scene {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  perspective: 800px;
+}
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin-cube 9s linear infinite;
+}
+.cube.paused { animation-play-state: paused; }
+.cube .face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 4px solid #00ffff;
+  box-shadow: 0 0 20px #ff00ff, inset 0 0 20px rgba(255,255,255,0.3);
+  overflow: hidden;
+}
+.cube .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.face-front  { transform: translateZ(100px); }
+.face-back   { transform: rotateY(180deg) translateZ(100px); }
+.face-right  { transform: rotateY(90deg) translateZ(100px); }
+.face-left   { transform: rotateY(-90deg) translateZ(100px); }
+.face-top    { transform: rotateX(90deg) translateZ(100px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+.cube-btn {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 18px;
+  background: linear-gradient(#eee, #999);
+  border: 3px outset #ccc;
+  cursor: pointer;
+  color: #000;
+}
+.cube-btn:active { border-style: inset; }
+
+/* ---------- Greeting card table ---------- */
+.card-table {
+  margin: 20px auto;
+  border-collapse: collapse;
+  max-width: 640px;
+  width: 92%;
+  background: #fff0f5;
+  border: 8px ridge #ff69b4;
+}
+.card-table td {
+  padding: 22px;
+  color: #330033;
+  font-size: 19px;
+  text-align: right;
+  direction: rtl;
+  background:
+    linear-gradient(#fff0f5, #fff0f5) padding-box,
+    repeating-linear-gradient(45deg, #ff69b4 0 10px, #ffd1dc 10px 20px) border-box;
+}
+.card-table h2 {
+  color: #cc0066;
+  text-shadow: 1px 1px 0 #fff;
+  font-size: 28px;
+}
+.card-photo-cell {
+  width: 160px;
+  padding: 16px !important;
+  vertical-align: top;
+  text-align: center !important;
+}
+.card-photo {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ff69b4;
+  box-shadow: 0 0 14px #ff00ff;
+}
+@media (max-width: 520px) {
+  .card-table, .card-table tbody, .card-table tr, .card-table td {
+    display: block;
+    width: 100% !important;
+  }
+  .card-photo-cell { padding-bottom: 0 !important; }
+}
+.placeholder-note {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ffff00;
+  color: #cc0000;
+  border: 2px dashed #cc0000;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ---------- Ceremony link block ---------- */
+.ceremony-link-block {
+  margin: 26px auto;
+}
+.ceremony-link-block a {
+  color: #00ffea;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: underline wavy #ff00ff;
+}
+.new-badge {
+  display: inline-block;
+  background: red;
+  color: yellow;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  animation: bounce-in 0.6s ease-out, blink 0.8s step-end infinite 0.6s;
+  margin-inline-end: 8px;
+}
+
+/* ---------- Chrome row: counters, webring, footer junk ---------- */
+.chrome-row {
+  margin: 30px auto;
+  max-width: 700px;
+  border: 4px solid #00ff00;
+  background: #001a00;
+  padding: 16px;
+  font-size: 14px;
+}
+.hit-counter {
+  display: inline-flex;
+  gap: 2px;
+  background: #000;
+  padding: 6px 10px;
+  border: 2px inset #666;
+  margin: 8px 0;
+}
+.hit-counter span {
+  background: #200;
+  color: #ff2222;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 22px;
+  padding: 2px 4px;
+  border: 1px solid #400;
+}
+.webring {
+  margin: 10px 0;
+  color: #66ff66;
+}
+.webring a { color: #ffff66; }
+.best-viewed {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #aaffaa;
+}
+.construction-badge {
+  display: inline-block;
+  background: repeating-linear-gradient(45deg, #ffcc00 0 10px, #000 10px 20px);
+  color: #fff;
+  font-weight: 900;
+  padding: 6px 14px;
+  text-shadow: 1px 1px 2px #000;
+  margin: 8px 0;
+}
+.email-badge {
+  display: inline-block;
+  margin: 8px;
+  color: #ff66ff;
+  animation: wobble 2s ease-in-out infinite;
+}
+
+/* ---------- Mute button ---------- */
+#mute-btn {
+  position: fixed;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 500;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 20px;
+  padding: 10px 14px;
+  background: #ff00ff;
+  color: #fff;
+  border: 3px outset #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px #ff00ff;
+}
+#mute-btn:active { border-style: inset; }
+
+/* ---------- Ceremony page specific ---------- */
+.ceremony-panel {
+  max-width: 70ch;
+  margin: 20px auto;
+  background: #fffef2;
+  color: #221100;
+  border: 6px double #cc9900;
+  padding: 30px 26px;
+  text-align: right;
+  direction: rtl;
+  line-height: 1.9;
+  font-size: 18px;
+}
+.ceremony-panel h1, .ceremony-panel h2 { font-family: "Comic Sans MS", cursive; color: #663300; }
+.back-link { display: inline-block; margin: 16px; font-size: 18px; color: #00ffea; }
+
+.ceremony-panel .line { margin: 0 0 14px; }
+.ceremony-panel .speaker { color: #cc0066; font-weight: bold; }
+.ceremony-panel .stage-direction {
+  display: block;
+  margin: 18px 0;
+  text-align: center;
+  font-style: italic;
+  color: #886633;
+  font-size: 15px;
+}
+.ceremony-panel .prayer {
+  margin: 14px auto;
+  padding: 14px 20px;
+  max-width: 40ch;
+  background: #fff9e0;
+  border-inline-start: 4px solid #cc9900;
+  font-style: italic;
+}
+.ceremony-panel .toast-line {
+  font-weight: bold;
+  text-align: center;
+  font-size: 22px;
+  color: #cc0066;
+}
+
+footer.retro-footer {
+  margin: 30px 0 10px;
+  font-size: 12px;
+  color: #888;
+}
+
+/* ---------- Video page ---------- */
+.video-panel {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 16px;
+  background: #111;
+  border: 6px double #cc9900;
+}
+.video-panel video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 4px solid #00ffff;
+  box-shadow: 0 0 20px #ff00ff;
+  background: #000;
+}
